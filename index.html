@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ricardo Personal - App do Aluno</title>
+    <script src="https://unpkg.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <div class="top-bar">
+            <div class="brand">
+                <i class="ph-fill ph-barbell"></i>
+                <span>Ricardo Personal</span>
+            </div>
+            <div class="avatar">AL</div>
+        </div>
+        <div class="welcome">
+            <h1>Olá, Lucas! 👋</h1>
+            <p>Bora bater a meta de treino hoje?</p>
+        </div>
+    </header>
+
+    <main id="screen-home" class="screen active">
+        <div class="card highlight-card">
+            <div class="card-title">
+                <span>Treino de Hoje</span>
+                <span class="tag">Treino A</span>
+            </div>
+            <p class="text-muted"><strong>Foco:</strong> Peito, Ombros e Tríceps</p>
+            <p class="text-small">⏱️ Duração: 50 min • 5 exercícios</p>
+            <button class="btn-primary" onclick="switchScreen('workouts')">
+                <i class="ph-bold ph-play"></i> Iniciar Treino Agora
+            </button>
+        </div>
+
+        <div class="quick-grid">
+            <div class="quick-item" onclick="switchScreen('workouts')">
+                <div class="quick-icon"><i class="ph-fill ph-dumbbell"></i></div>
+                <span>Meus Treinos</span>
+            </div>
+            <div class="quick-item" onclick="alert('Módulo de Avaliações')">
+                <div class="quick-icon"><i class="ph-fill ph-chart-line-up"></i></div>
+                <span>Avaliações</span>
+            </div>
+            <div class="quick-item" onclick="alert('Módulo de Evolução')">
+                <div class="quick-icon"><i class="ph-fill ph-ruler"></i></div>
+                <span>Evolução</span>
+            </div>
+            <div class="quick-item" onclick="alert('Chat com Ricardo Personal')">
+                <div class="quick-icon"><i class="ph-fill ph-whatsapp-logo"></i></div>
+                <span>Falar com Personal</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">
+                <span>Recado do Ricardo</span>
+                <i class="ph-fill ph-chat-circle-dots icon-purple"></i>
+            </div>
+            <p class="text-muted">
+                "Fala Lucas! Atualizei sua ficha essa semana. Capricha na cadência do Supino e respeite o descanso!"
+            </p>
+        </div>
+    </main>
+
+    <main id="screen-workouts" class="screen">
+        <div class="workout-tabs">
+            <button class="tab-btn active" onclick="loadWorkout('A', this)">Treino A</button>
+            <button class="tab-btn" onclick="loadWorkout('B', this)">Treino B</button>
+            <button class="tab-btn" onclick="loadWorkout('C', this)">Treino C</button>
+        </div>
+
+        <div class="timer-bar">
+            <div>
+                <div class="timer-label">DESCANSO</div>
+                <div class="timer-display" id="timer-display">01:00</div>
+            </div>
+            <div class="timer-actions">
+                <button onclick="startTimer(45)">45s</button>
+                <button onclick="startTimer(60)">60s</button>
+                <button onclick="resetTimer()" class="btn-reset">Zerar</button>
+            </div>
+        </div>
+
+        <div class="card card-compact">
+            <div class="progress-header">
+                <span id="workout-subtitle">Peito, Ombro e Tríceps</span>
+                <span id="progress-text">0% concluído</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <div id="exercise-list"></div>
+    </main>
+
+    <main id="screen-profile" class="screen">
+        <div class="card profile-card">
+            <div class="avatar avatar-lg">AL</div>
+            <h2>Aluno Lucas</h2>
+            <p class="text-muted">Objetivo: Hipertrofia</p>
+            <span class="tag">Plano Ativo • Vence em 15/12</span>
+        </div>
+
+        <div class="card">
+            <div class="card-title"><span>Consultoria</span></div>
+            <p class="text-muted"><strong>Personal:</strong> Ricardo Silva</p>
+            <p class="text-muted"><strong>Frequência:</strong> 4x na semana</p>
+        </div>
+    </main>
+
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="switchScreen('home', this)">
+            <i class="ph-fill ph-house"></i>
+            <span>Início</span>
+        </button>
+        <button class="nav-item" onclick="switchScreen('workouts', this)">
+            <i class="ph-fill ph-barbell"></i>
+            <span>Treinos</span>
+        </button>
+        <button class="nav-item" onclick="switchScreen('profile', this)">
+            <i class="ph-fill ph-user"></i>
+            <span>Perfil</span>
+        </button>
+    </nav>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
